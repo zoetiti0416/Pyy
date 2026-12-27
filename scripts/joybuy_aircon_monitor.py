@@ -101,15 +101,18 @@ def notify_ntfy(topic: str, title: str, message: str, click_url: str, timeout: i
 
 def notify_desktop(title: str, message: str) -> None:
     if sys.platform == "darwin" and shutil.which("osascript"):
-        subprocess.run(["osascript", "-e", f'display notification "{message}" with title "{title}"'], check=False)
+        script = "on run argv\n display notification (item 1 of argv) with title (item 2 of argv)\nend run"
+        subprocess.run(["osascript", "-e", script, "--", message, title], check=False)
     elif sys.platform.startswith("linux") and shutil.which("notify-send"):
         subprocess.run(["notify-send", title, message], check=False)
     elif sys.platform.startswith("win") and shutil.which("powershell"):
+        # Treat all storefront text as data, including quotes and newlines.
         script = (
             "Add-Type -AssemblyName System.Windows.Forms;"
-            f"[System.Windows.Forms.MessageBox]::Show('{message}', '{title}')"
+            "[void][System.Windows.Forms.MessageBox]::Show($env:JOYBUY_NOTICE, $env:JOYBUY_TITLE)"
         )
-        subprocess.run(["powershell", "-NoProfile", "-Command", script], check=False)
+        env = dict(os.environ, JOYBUY_NOTICE=message, JOYBUY_TITLE=title)
+        subprocess.run(["powershell", "-NoProfile", "-Command", script], check=False, env=env)
 
 
 def send_notifications(title: str, message: str, url: str, timeout: int) -> None:
