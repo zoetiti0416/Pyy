@@ -23,4 +23,4 @@ The current script expects an Excel workbook shaped like the original working fi
 
 ## Working Convention
 
-Keep runnable code in `src/`. Put dated experiments in `docs/history/` using `YYYY-MM-DD-topic.md`. Put Excel helper snippets that are not part of the Python optimizer in `docs/power-query/` or another focused docs folder.
+Keep the portfolio optimizer in `src/`, dated experiments in `docs/history/YYYY-MM-DD-topic.md`, and standalone Excel helpers in `docs/power-query/` or another focused docs folder.

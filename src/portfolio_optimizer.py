@@ -106,8 +106,8 @@ class PortfolioOptimizer:
             ub = int(round(y_list[i] * self.scale))
             x[i] = self.model.NewIntVar(0, ub, f"x_{i}")
 
-        # ---- (a) Asset Type Test Constraints ---- #
-        test_constraints = {
+        # ---- (a) Asset-Type Concentration Limits ---- #
+        asset_type_limits = {
             "_a_i": 0.10,
             "_a_ii": 0.15,
             "_a_iii": 0.10,
@@ -123,11 +123,11 @@ class PortfolioOptimizer:
             "_a_xiii": 0.05,
         }
 
-        for flag, lim_frac in test_constraints.items():
+        for flag, lim_frac in asset_type_limits.items():
             indices = [i for i in range(n) if records[i].get(flag) is True]
             self.add_group_constraint(x, indices, lim_frac)
 
-        # ---- (d) Currency Test Constraints ---- #
+        # ---- (d) Currency Concentration Limits ---- #
         currency_groups = self.group_by(records, "Currency_of_Collateral_Obligation_CCY_")
 
         # Selected currencies overall bucket

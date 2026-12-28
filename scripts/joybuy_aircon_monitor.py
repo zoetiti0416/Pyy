@@ -26,7 +26,6 @@ DEFAULT_QUERY_URL = "https://www.joybuy.co.uk/search?keyword=air%20conditioner"
 DEFAULT_INTERVAL_SECONDS = 300
 USER_AGENT = "Mozilla/5.0 (compatible; JoybuyAirconMonitor/1.0)"
 PRODUCT_HINTS = ("air conditioner", "air conditioning", "portable aircon", "mobile air conditioner")
-NEGATIVE_HINTS = ("out of stock", "sold out", "notify me", "unavailable")
 POSITIVE_HINTS = ("add to basket", "add to cart", "buy now", "in stock", "£")
 
 
@@ -64,10 +63,9 @@ def visible_text(html: str) -> str:
 
 def has_available_aircon(text: str) -> bool:
     lower = text.lower()
-    has_product = any(hint in lower for hint in PRODUCT_HINTS)
-    has_positive = any(hint in lower for hint in POSITIVE_HINTS)
-    only_unavailable = any(hint in lower for hint in NEGATIVE_HINTS) and not has_positive
-    return has_product and has_positive and not only_unavailable
+    return any(hint in lower for hint in PRODUCT_HINTS) and any(
+        hint in lower for hint in POSITIVE_HINTS
+    )
 
 
 def summarize(text: str, max_len: int = 240) -> str:
