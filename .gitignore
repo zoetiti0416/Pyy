@@ -6,3 +6,8 @@ venv/
 *.local
 ~$*.xls*
 *.tmp
+.pytest_cache/
+.ruff_cache/
+Thumbs.db
+desktop.ini
+*.bak
